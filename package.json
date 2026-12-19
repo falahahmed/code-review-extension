@@ -1,0 +1,456 @@
+{
+  "name": "review-changes",
+  "displayName": "Review Changes",
+  "description": "Review uncommitted git changes inline, one block at a time. Accepting a block stages it.",
+  "version": "1.0.0",
+  "publisher": "falahahmed",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/falahahmed/code-review-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/falahahmed/code-review-extension/issues"
+  },
+  "homepage": "https://github.com/falahahmed/code-review-extension#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "diff",
+    "review",
+    "staging",
+    "hunk"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Review Changes runs git, which can execute programs configured by the repository."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Review Changes needs a git repository on disk."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "reviewChanges.start",
+        "category": "Review",
+        "title": "Start Reviewing Changes",
+        "icon": "$(play)"
+      },
+      {
+        "command": "reviewChanges.openReview",
+        "category": "Review",
+        "title": "Review Changes in This File",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "reviewChanges.acceptBlock",
+        "category": "Review",
+        "title": "Accept Block at Cursor (Stage)",
+        "icon": "$(check)"
+      },
+      {
+        "command": "reviewChanges.rejectBlock",
+        "category": "Review",
+        "title": "Reject Block at Cursor (Discard)",
+        "icon": "$(close)"
+      },
+      {
+        "command": "reviewChanges.acceptFile",
+        "category": "Review",
+        "title": "Accept All Changes in This File",
+        "icon": "$(check)"
+      },
+      {
+        "command": "reviewChanges.rejectFile",
+        "category": "Review",
+        "title": "Reject All Changes in This File",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "reviewChanges.acceptAll",
+        "category": "Review",
+        "title": "Accept All Changes in All Files",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "reviewChanges.rejectAll",
+        "category": "Review",
+        "title": "Reject All Changes in All Files",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "reviewChanges.nextBlock",
+        "category": "Review",
+        "title": "Next Block",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "reviewChanges.previousBlock",
+        "category": "Review",
+        "title": "Previous Block",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "reviewChanges.nextFile",
+        "category": "Review",
+        "title": "Next File",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "reviewChanges.previousFile",
+        "category": "Review",
+        "title": "Previous File",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "reviewChanges.openFile",
+        "category": "Review",
+        "title": "Open the Real File",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "reviewChanges.refresh",
+        "category": "Review",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "reviewChanges.undo",
+        "category": "Review",
+        "title": "Undo Last Accept or Reject",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "reviewChanges.openFromHistory",
+        "category": "Review",
+        "title": "Open File",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "reviewChanges.compareSaved",
+        "category": "Review",
+        "title": "Compare With Saved Version",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "reviewChanges.removeFromHistory",
+        "category": "Review",
+        "title": "Remove From History",
+        "icon": "$(close)"
+      },
+      {
+        "command": "reviewChanges.clearHistory",
+        "category": "Review",
+        "title": "Clear History",
+        "icon": "$(clear-all)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "reviewChanges.start",
+        "key": "alt+shift+r",
+        "mac": "cmd+shift+r"
+      },
+      {
+        "command": "reviewChanges.undo",
+        "key": "ctrl+z",
+        "mac": "cmd+z",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.nextBlock",
+        "key": "alt+down",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.previousBlock",
+        "key": "alt+up",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.nextFile",
+        "key": "alt+shift+down",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.previousFile",
+        "key": "alt+shift+up",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.acceptBlock",
+        "key": "alt+enter",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.rejectBlock",
+        "key": "alt+backspace",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.acceptFile",
+        "key": "alt+shift+enter",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      },
+      {
+        "command": "reviewChanges.rejectFile",
+        "key": "alt+shift+backspace",
+        "when": "editorTextFocus && resourceScheme == review-changes"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "reviewChanges",
+          "title": "Review Changes",
+          "icon": "media/review.svg"
+        }
+      ]
+    },
+    "views": {
+      "reviewChanges": [
+        {
+          "id": "reviewChanges.files",
+          "name": "Pending Changes",
+          "icon": "media/review.svg",
+          "initialSize": 3
+        },
+        {
+          "id": "reviewChanges.history",
+          "name": "History",
+          "icon": "media/review.svg",
+          "initialSize": 1
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "reviewChanges.files",
+        "when": "reviewChanges.state == ready",
+        "contents": "All changes reviewed. New unstaged changes will show up here."
+      },
+      {
+        "view": "reviewChanges.files",
+        "when": "reviewChanges.state == noRepo",
+        "contents": "This folder is not in a git repository.\n[Check Again](command:reviewChanges.refresh)"
+      },
+      {
+        "view": "reviewChanges.files",
+        "when": "reviewChanges.state == noFolder",
+        "contents": "Open a folder that contains a git repository to review its changes."
+      },
+      {
+        "view": "reviewChanges.files",
+        "when": "reviewChanges.state == noGit",
+        "contents": "Git was not found. Install git, or set its location in the \"git.path\" setting.\n[Check Again](command:reviewChanges.refresh)"
+      },
+      {
+        "view": "reviewChanges.files",
+        "when": "reviewChanges.state == error",
+        "contents": "Git reported an error. See the \"Review Changes\" output channel.\n[Try Again](command:reviewChanges.refresh)"
+      },
+      {
+        "view": "reviewChanges.history",
+        "contents": "Accepted and rejected changes show up here, so you can undo them."
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "reviewChanges.acceptFile",
+          "when": "resourceScheme == review-changes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "reviewChanges.rejectFile",
+          "when": "resourceScheme == review-changes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "reviewChanges.openFile",
+          "when": "resourceScheme == review-changes",
+          "group": "navigation@3"
+        },
+        {
+          "command": "reviewChanges.previousFile",
+          "when": "resourceScheme == review-changes",
+          "group": "navigation@4"
+        },
+        {
+          "command": "reviewChanges.nextFile",
+          "when": "resourceScheme == review-changes",
+          "group": "navigation@5"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "reviewChanges.start",
+          "when": "view == reviewChanges.files",
+          "group": "navigation@1"
+        },
+        {
+          "command": "reviewChanges.acceptAll",
+          "when": "view == reviewChanges.files",
+          "group": "navigation@2"
+        },
+        {
+          "command": "reviewChanges.rejectAll",
+          "when": "view == reviewChanges.files",
+          "group": "navigation@3"
+        },
+        {
+          "command": "reviewChanges.refresh",
+          "when": "view == reviewChanges.files",
+          "group": "navigation@4"
+        },
+        {
+          "command": "reviewChanges.clearHistory",
+          "when": "view == reviewChanges.history",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "reviewChanges.openFile",
+          "when": "view == reviewChanges.files && viewItem =~ /openable/",
+          "group": "inline@1"
+        },
+        {
+          "command": "reviewChanges.acceptFile",
+          "when": "view == reviewChanges.files && viewItem =~ /acceptable/",
+          "group": "inline@2"
+        },
+        {
+          "command": "reviewChanges.acceptFile",
+          "when": "view == reviewChanges.files && viewItem =~ /acceptable/",
+          "group": "1_review@1"
+        },
+        {
+          "command": "reviewChanges.rejectFile",
+          "when": "view == reviewChanges.files && viewItem =~ /rejectable/",
+          "group": "1_review@2"
+        },
+        {
+          "command": "reviewChanges.undo",
+          "when": "view == reviewChanges.history",
+          "group": "inline@1"
+        },
+        {
+          "command": "reviewChanges.undo",
+          "when": "view == reviewChanges.history",
+          "group": "1_history@1"
+        },
+        {
+          "command": "reviewChanges.compareSaved",
+          "when": "view == reviewChanges.history && viewItem =~ /comparable/",
+          "group": "1_history@2"
+        },
+        {
+          "command": "reviewChanges.removeFromHistory",
+          "when": "view == reviewChanges.history",
+          "group": "1_history@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "reviewChanges.openFromHistory",
+          "when": "false"
+        },
+        {
+          "command": "reviewChanges.compareSaved",
+          "when": "false"
+        },
+        {
+          "command": "reviewChanges.removeFromHistory",
+          "when": "false"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "reviewChanges.addedLineBackground",
+        "description": "Background of added lines in the review view.",
+        "defaults": {
+          "dark": "diffEditor.insertedLineBackground",
+          "light": "diffEditor.insertedLineBackground",
+          "highContrast": "#9bb95533",
+          "highContrastLight": "#9bb95555"
+        }
+      },
+      {
+        "id": "reviewChanges.removedLineBackground",
+        "description": "Background of removed lines in the review view.",
+        "defaults": {
+          "dark": "diffEditor.removedLineBackground",
+          "light": "diffEditor.removedLineBackground",
+          "highContrast": "#ff000033",
+          "highContrastLight": "#ff000033"
+        }
+      },
+      {
+        "id": "reviewChanges.addedMarkerForeground",
+        "description": "Colour of the + marker and line numbers of added lines.",
+        "defaults": {
+          "dark": "gitDecoration.addedResourceForeground",
+          "light": "gitDecoration.addedResourceForeground",
+          "highContrast": "gitDecoration.addedResourceForeground",
+          "highContrastLight": "gitDecoration.addedResourceForeground"
+        }
+      },
+      {
+        "id": "reviewChanges.removedMarkerForeground",
+        "description": "Colour of the - marker and line numbers of removed lines.",
+        "defaults": {
+          "dark": "gitDecoration.deletedResourceForeground",
+          "light": "gitDecoration.deletedResourceForeground",
+          "highContrast": "gitDecoration.deletedResourceForeground",
+          "highContrastLight": "gitDecoration.deletedResourceForeground"
+        }
+      },
+      {
+        "id": "reviewChanges.lineNumberForeground",
+        "description": "Colour of line numbers on unchanged lines and of end-of-line notes.",
+        "defaults": {
+          "dark": "editorLineNumber.foreground",
+          "light": "editorLineNumber.foreground",
+          "highContrast": "editorLineNumber.foreground",
+          "highContrastLight": "editorLineNumber.foreground"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "compile-tests": "node -e \"fs.rmSync('out',{recursive:true,force:true})\" && tsc",
+    "test:unit": "npm run compile-tests && node --test \"out/test/unit/*.test.js\"",
+    "test:integration": "npm run build && npm run compile-tests && node out/test/integration/runTest.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "vscode:prepublish": "npm run typecheck && node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
